@@ -9,6 +9,7 @@ Hệ thống này là một ứng dụng web quản lý tồn kho và dự báo 
 - Dịch vụ dự báo chạy bằng FastAPI + Prophet (Python)
 - Dữ liệu lưu trong cơ sở dữ liệu và liên kết giữa sản phẩm và giao dịch bán hàng
 - Hỗ trợ chạy local hoặc qua Docker Compose
+- Tự động huấn luyện lại mô hình mỗi 5 ngày bằng scheduler để cập nhật dữ liệu mới nhất
 
 ## Công nghệ sử dụng
 
@@ -37,6 +38,9 @@ Hệ thống này là một ứng dụng web quản lý tồn kho và dự báo 
 3. Dự báo doanh số
    - Gửi dữ liệu bán hàng cho Python service
    - Trả về dự báo và cảnh báo khi sản phẩm có thể hết hàng
+4. Tự động huấn luyện lại model
+   - Scheduler chạy định kỳ mỗi 5 ngày để đào tạo lại mô hình trên dữ liệu mới nhất
+   - Giúp hệ thống dự báo luôn cập nhật và phản ánh xu hướng bán hàng gần đây hơn
 
 ## Yêu cầu môi trường
 
@@ -139,7 +143,5 @@ php artisan test
 - Hệ thống hiện đang dùng kết nối tới dịch vụ dự báo qua endpoint http://localhost:8001/predict.
 - Nếu dịch vụ Python không chạy, tính năng dự báo sẽ trả về lỗi kết nối.
 - Dữ liệu mẫu được tạo bởi DatabaseSeeder để bạn có thể thử nghiệm ngay.
+- Scheduler trong Python service sẽ tự động chạy và huấn luyện lại model mỗi 5 ngày để cập nhật dữ liệu mới nhất.
 
-## License
-
-Dự án này được phát hành theo giấy phép MIT.

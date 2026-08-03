@@ -6,3 +6,5 @@ prophet
 pymysql
 sqlalchemy
 python-dotenv
+joblib
+apscheduler
